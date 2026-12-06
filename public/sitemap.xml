@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.com/schemas/sitemap/0.9">
   <url>
-    <loc>https://ajmalify.vercel.app/</loc>
+    <loc>https://ajmalfy.vercel.app/</loc>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://ajmalify.vercel.app/library</loc>
+    <loc>https://ajmalfy.vercel.app/library</loc>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ajmalify.vercel.app/courses</loc>
+    <loc>https://ajmalfy.vercel.app/courses</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>

@@ -133,3 +133,12 @@ begin
   where slug = item_slug_input;
 end;
 $$;
+
+-- Explicit role grants (required for anon & authenticated access)
+grant usage on schema public to anon, authenticated;
+grant select on public.library_items, public.courses to anon, authenticated;
+grant insert, update, delete on public.library_items, public.courses to authenticated;
+grant select, insert, update on public.viewer_accounts to authenticated;
+grant insert on public.page_views to anon, authenticated;
+grant select on public.page_views to authenticated;
+grant execute on function public.increment_library_view(text) to anon, authenticated;
