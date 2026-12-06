@@ -6,7 +6,6 @@ import {
   isAdminEmail,
   supabase,
 } from '../lib/supabase';
-import { SEED_COURSES, SEED_LIBRARY_ITEMS } from '../data/seedData';
 import type {
   CourseItem,
   LibraryItem,
@@ -21,7 +20,6 @@ interface DataContextValue {
   libraryItems: LibraryItem[];
   courses: CourseItem[];
   loadingData: boolean;
-  usingSeedFallback: boolean;
   schemaError: string | null;
   viewerAccounts: ViewerAccount[];
   pageViews: PageViewRecord[];
@@ -50,10 +48,9 @@ const DataContext = createContext<DataContextValue | null>(null);
 export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
-  const [libraryItems, setLibraryItems] = useState<LibraryItem[]>(SEED_LIBRARY_ITEMS);
-  const [courses, setCourses] = useState<CourseItem[]>(SEED_COURSES);
+  const [libraryItems, setLibraryItems] = useState<LibraryItem[]>([]);
+  const [courses, setCourses] = useState<CourseItem[]>([]);
   const [loadingData, setLoadingData] = useState(true);
-  const [usingSeedFallback, setUsingSeedFallback] = useState(false);
   const [schemaError, setSchemaError] = useState<string | null>(null);
   const [viewerAccounts, setViewerAccounts] = useState<ViewerAccount[]>([]);
   const [pageViews, setPageViews] = useState<PageViewRecord[]>([]);
@@ -116,30 +113,17 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
       if (libRes.error || courseRes.error) {
         setSchemaError(libRes.error?.message || courseRes.error?.message || null);
-        setUsingSeedFallback(true);
-        setLibraryItems(SEED_LIBRARY_ITEMS);
-        setCourses(SEED_COURSES);
+        setLibraryItems([]);
+        setCourses([]);
       } else {
         setSchemaError(null);
-        if (libRes.data && libRes.data.length > 0) {
-          setLibraryItems(libRes.data as LibraryItem[]);
-          setUsingSeedFallback(false);
-        } else {
-          setLibraryItems(SEED_LIBRARY_ITEMS);
-          setUsingSeedFallback(true);
-        }
-
-        if (courseRes.data && courseRes.data.length > 0) {
-          setCourses(courseRes.data as CourseItem[]);
-        } else {
-          setCourses(SEED_COURSES);
-        }
+        setLibraryItems((libRes.data as LibraryItem[]) || []);
+        setCourses((courseRes.data as CourseItem[]) || []);
       }
     } catch (err) {
       setSchemaError(err instanceof Error ? err.message : 'Failed to connect to Supabase');
-      setUsingSeedFallback(true);
-      setLibraryItems(SEED_LIBRARY_ITEMS);
-      setCourses(SEED_COURSES);
+      setLibraryItems([]);
+      setCourses([]);
     } finally {
       setLoadingData(false);
     }
@@ -171,13 +155,8 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
       if (viewersRes.data) setViewerAccounts(viewersRes.data as ViewerAccount[]);
       if (viewsRes.data) setPageViews(viewsRes.data as PageViewRecord[]);
-      if (libRes.data && libRes.data.length > 0) {
-        setLibraryItems(libRes.data as LibraryItem[]);
-        setUsingSeedFallback(false);
-      }
-      if (courseRes.data && courseRes.data.length > 0) {
-        setCourses(courseRes.data as CourseItem[]);
-      }
+      if (libRes.data) setLibraryItems(libRes.data as LibraryItem[]);
+      if (courseRes.data) setCourses(courseRes.data as CourseItem[]);
     } catch {
       // Ignore if tables not yet created
     }
@@ -288,8 +267,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
       updated_at: new Date().toISOString(),
     };
 
-    const isSeedId = item.id?.startsWith('seed-');
-    if (item.id && !isSeedId) {
+    if (item.id) {
       const { error } = await supabase
         .from('library_items')
         .update(payload)
@@ -334,8 +312,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
       updated_at: new Date().toISOString(),
     };
 
-    const isSeedId = course.id?.startsWith('seed-');
-    if (course.id && !isSeedId) {
+    if (course.id) {
       const { error } = await supabase.from('courses').update(payload).eq('id', course.id);
       if (error) return { error: error.message };
     } else {
@@ -367,7 +344,6 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
         libraryItems,
         courses,
         loadingData,
-        usingSeedFallback,
         schemaError,
         viewerAccounts,
         pageViews,

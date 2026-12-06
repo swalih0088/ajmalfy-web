@@ -37,42 +37,64 @@ export const WhatsAppCheckoutModal: React.FC<WhatsAppCheckoutModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
     >
-      <div className="w-full max-w-md rounded-2xl bg-[#0E0E12] border border-[#EF1A24]/50 shadow-2xl overflow-hidden">
-        <div className="p-5 border-b border-white/10 flex items-center justify-between bg-gradient-to-r from-[#1A080A] to-[#0E0E12]">
+      <div className="pixel-panel w-full max-w-md overflow-hidden">
+        <div
+          className="p-5 border-b-2 flex items-center justify-between"
+          style={{
+            backgroundColor: 'var(--band-tint)',
+            borderColor: 'var(--border-ink)',
+          }}
+        >
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-lg bg-[#EF1A24]/20 text-[#EF1A24]">
+            <div className="p-2 bg-[#EF1A24] text-white border-2 border-[var(--border-ink)]">
               <MessageCircle className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-white">WhatsApp Direct Enrollment</h3>
-              <p className="text-xs text-[#B4B4C2]">Chat directly with Ajmal on WhatsApp</p>
+              <h3 className="font-pixel text-lg font-bold text-[var(--text-primary)]">
+                WhatsApp Direct Enrollment
+              </h3>
+              <p className="text-xs text-[var(--text-secondary)]">
+                Chat directly with Ajmal on WhatsApp
+              </p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-[#B4B4C2] hover:text-white hover:bg-white/10"
+            className="pixel-btn-secondary p-1.5 cursor-pointer"
             aria-label="Close"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
 
         <div className="p-5 space-y-4">
-          <div className="p-3.5 rounded-xl bg-[#060608] border border-white/10">
+          <div
+            className="p-3.5 border-2"
+            style={{
+              backgroundColor: 'var(--surface-muted)',
+              borderColor: 'var(--border-ink)',
+            }}
+          >
             <div className="flex items-start justify-between gap-3">
               <div>
-                <p className="text-xs font-mono uppercase text-[#EF1A24]">Selected Course</p>
-                <p className="text-sm font-bold text-white mt-0.5">{course.title}</p>
+                <p className="text-[11px] font-mono font-bold uppercase text-[#EF1A24]">
+                  Selected Course
+                </p>
+                <p className="text-sm font-bold text-[var(--text-primary)] mt-0.5">
+                  {course.title}
+                </p>
               </div>
               <div className="text-right shrink-0">
-                <span className="text-lg font-extrabold text-white">₹{course.price}</span>
+                <span className="font-pixel text-xl font-bold text-[var(--text-primary)]">
+                  ₹{course.price}
+                </span>
                 {course.original_price && (
-                  <span className="block text-xs line-through text-[#7A7A8C]">
+                  <span className="block text-xs line-through text-[var(--text-tertiary)]">
                     ₹{course.original_price}
                   </span>
                 )}
@@ -82,7 +104,7 @@ export const WhatsAppCheckoutModal: React.FC<WhatsAppCheckoutModalProps> = ({
 
           <div className="space-y-3">
             <div>
-              <label className="block text-xs font-medium text-[#B4B4C2] mb-1">
+              <label className="block text-xs font-mono font-bold text-[var(--text-secondary)] mb-1">
                 Your Name (Optional)
               </label>
               <input
@@ -90,12 +112,12 @@ export const WhatsAppCheckoutModal: React.FC<WhatsAppCheckoutModalProps> = ({
                 value={buyerName}
                 onChange={(e) => setBuyerName(e.target.value)}
                 placeholder="e.g. Rahul / Sneha"
-                className="ajmal-input w-full px-3.5 py-2.5 rounded-xl text-sm"
+                className="pixel-input w-full px-3.5 py-2.5 text-sm"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#B4B4C2] mb-1">
+              <label className="block text-xs font-mono font-bold text-[var(--text-secondary)] mb-1">
                 Any Question? (Optional)
               </label>
               <input
@@ -103,28 +125,28 @@ export const WhatsAppCheckoutModal: React.FC<WhatsAppCheckoutModalProps> = ({
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
                 placeholder="e.g. Batch timing or syllabus details"
-                className="ajmal-input w-full px-3.5 py-2.5 rounded-xl text-sm"
+                className="pixel-input w-full px-3.5 py-2.5 text-sm"
               />
             </div>
           </div>
 
-          <div className="flex items-center gap-2 text-xs text-[#B4B4C2]">
+          <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
             <CheckCircle2 className="w-4 h-4 text-[#EF1A24] shrink-0" />
             <span>Opens WhatsApp (+91 94976 00131) with your course details pre-filled.</span>
           </div>
 
-          <div className="flex gap-2.5 pt-1">
+          <div className="flex gap-3 pt-1">
             <button
               type="button"
               onClick={onClose}
-              className="ajmal-btn-secondary flex-1 py-2.5 rounded-xl text-sm font-semibold cursor-pointer"
+              className="pixel-btn-secondary flex-1 py-2.5 text-sm font-bold cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="button"
               onClick={handleOpenWhatsApp}
-              className="ajmal-btn-primary flex-1 py-2.5 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+              className="pixel-btn-primary flex-1 py-2.5 text-sm font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <span>Open WhatsApp</span>
               <ArrowUpRight className="w-4 h-4" />

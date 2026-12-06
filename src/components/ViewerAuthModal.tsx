@@ -48,44 +48,51 @@ export const ViewerAuthModal: React.FC<ViewerAuthModalProps> = ({ open, onClose 
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
     >
-      <div className="w-full max-w-md rounded-2xl bg-[#0E0E12] border border-[#EF1A24]/40 shadow-2xl overflow-hidden">
-        <div className="p-5 border-b border-white/10 flex items-center justify-between">
+      <div className="pixel-panel w-full max-w-md overflow-hidden">
+        <div
+          className="p-5 border-b-2 flex items-center justify-between"
+          style={{ borderColor: 'var(--border-ink)' }}
+        >
           <div className="flex items-center gap-2.5">
             <img
               src="/ajmalfy-logo.jpg"
               alt="Ajmalfy"
-              className="w-8 h-8 rounded-lg object-cover border border-[#EF1A24]/50"
+              className="w-8 h-8 object-cover border-2 border-[var(--border-ink)]"
             />
             <div>
-              <h3 className="text-base font-bold text-white">
+              <h3 className="font-pixel text-lg font-bold text-[var(--text-primary)]">
                 {mode === 'signup' ? 'Create Viewer Account' : 'Sign In to Ajmalfy'}
               </h3>
-              <p className="text-xs text-[#B4B4C2]">Access AI tools, workflows & updates</p>
+              <p className="text-xs text-[var(--text-secondary)]">
+                Access AI tools, workflows & updates
+              </p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-[#B4B4C2] hover:text-white"
+            className="pixel-btn-secondary p-1.5 cursor-pointer"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className="p-5 space-y-4">
-          <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-[#060608] border border-white/10">
+          <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
               onClick={() => {
                 setMode('signup');
                 setError(null);
               }}
-              className={`py-1.5 rounded-lg text-xs font-semibold transition-colors ${
-                mode === 'signup' ? 'bg-[#EF1A24] text-white' : 'text-[#B4B4C2] hover:text-white'
+              className={`py-2 text-xs font-bold border-2 border-[var(--border-ink)] cursor-pointer ${
+                mode === 'signup'
+                  ? 'bg-[#EF1A24] text-white'
+                  : 'bg-[var(--surface-muted)] text-[var(--text-secondary)]'
               }`}
             >
               New Account
@@ -96,8 +103,10 @@ export const ViewerAuthModal: React.FC<ViewerAuthModalProps> = ({ open, onClose 
                 setMode('signin');
                 setError(null);
               }}
-              className={`py-1.5 rounded-lg text-xs font-semibold transition-colors ${
-                mode === 'signin' ? 'bg-[#EF1A24] text-white' : 'text-[#B4B4C2] hover:text-white'
+              className={`py-2 text-xs font-bold border-2 border-[var(--border-ink)] cursor-pointer ${
+                mode === 'signin'
+                  ? 'bg-[#EF1A24] text-white'
+                  : 'bg-[var(--surface-muted)] text-[var(--text-secondary)]'
               }`}
             >
               Sign In
@@ -106,32 +115,38 @@ export const ViewerAuthModal: React.FC<ViewerAuthModalProps> = ({ open, onClose 
 
           {mode === 'signup' && (
             <div>
-              <label className="block text-xs font-medium text-[#B4B4C2] mb-1">Full Name</label>
+              <label className="block text-xs font-mono font-bold text-[var(--text-secondary)] mb-1">
+                Full Name
+              </label>
               <input
                 type="text"
                 required
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="Your name"
-                className="ajmal-input w-full px-3.5 py-2.5 rounded-xl text-sm"
+                className="pixel-input w-full px-3.5 py-2.5 text-sm"
               />
             </div>
           )}
 
           <div>
-            <label className="block text-xs font-medium text-[#B4B4C2] mb-1">Email Address</label>
+            <label className="block text-xs font-mono font-bold text-[var(--text-secondary)] mb-1">
+              Email Address
+            </label>
             <input
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="ajmal-input w-full px-3.5 py-2.5 rounded-xl text-sm"
+              className="pixel-input w-full px-3.5 py-2.5 text-sm"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#B4B4C2] mb-1">Password</label>
+            <label className="block text-xs font-mono font-bold text-[var(--text-secondary)] mb-1">
+              Password
+            </label>
             <input
               type="password"
               required
@@ -139,18 +154,18 @@ export const ViewerAuthModal: React.FC<ViewerAuthModalProps> = ({ open, onClose 
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Min 6 characters"
-              className="ajmal-input w-full px-3.5 py-2.5 rounded-xl text-sm"
+              className="pixel-input w-full px-3.5 py-2.5 text-sm"
             />
           </div>
 
           {error && (
-            <div className="p-3 rounded-xl bg-red-950/60 border border-red-500/40 text-xs text-red-200">
+            <div className="p-3 border-2 border-[#EF1A24] bg-[#EF1A24]/10 text-xs font-semibold text-[#EF1A24]">
               {error}
             </div>
           )}
 
           {successMsg && (
-            <div className="p-3 rounded-xl bg-emerald-950/60 border border-emerald-500/40 text-xs text-emerald-200">
+            <div className="p-3 border-2 border-emerald-600 bg-emerald-500/10 text-xs font-semibold text-emerald-600 dark:text-emerald-300">
               {successMsg}
             </div>
           )}
@@ -158,7 +173,7 @@ export const ViewerAuthModal: React.FC<ViewerAuthModalProps> = ({ open, onClose 
           <button
             type="submit"
             disabled={loading}
-            className="ajmal-btn-primary w-full py-2.5 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+            className="pixel-btn-primary w-full py-2.5 text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
           >
             {loading ? (
               <Loader2 className="w-4 h-4 animate-spin" />

@@ -12,13 +12,15 @@ export const LibraryDetailPage: React.FC = () => {
   if (!item) {
     return (
       <div className="max-w-3xl mx-auto px-4 py-20 text-center space-y-4">
-        <h1 className="text-2xl font-bold text-white">Resource not found</h1>
-        <p className="text-sm text-[#B4B4C2]">
+        <h1 className="font-pixel text-2xl font-bold text-[var(--text-primary)]">
+          Resource not found
+        </h1>
+        <p className="text-sm text-[var(--text-secondary)]">
           This library guide may have been moved or unpublished.
         </p>
         <Link
           to="/library"
-          className="ajmal-btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold"
+          className="pixel-btn-primary inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Library</span>
@@ -33,35 +35,40 @@ export const LibraryDetailPage: React.FC = () => {
     <article className="max-w-3xl mx-auto px-4 sm:px-6 py-12 space-y-8">
       <Link
         to="/library"
-        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#B4B4C2] hover:text-[#EF1A24] transition-colors"
+        className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--text-secondary)] hover:text-[#EF1A24] transition-colors"
       >
         <ArrowLeft className="w-4 h-4" />
         <span>Back to Library</span>
       </Link>
 
-      <header className="space-y-4 pb-6 border-b border-white/10">
+      <header
+        className="space-y-4 pb-6 border-b-2"
+        style={{ borderColor: 'var(--border-ink)' }}
+      >
         <div className="flex flex-wrap items-center gap-3">
-          <span className="px-3 py-1 rounded-lg bg-[#EF1A24]/15 border border-[#EF1A24]/40 text-xs font-mono font-semibold text-[#FF4D55]">
+          <span className="px-3 py-1 bg-[#EF1A24] text-white border-2 border-[var(--border-ink)] text-xs font-mono font-bold uppercase">
             {item.category}
           </span>
-          <span className="inline-flex items-center gap-1 text-xs font-mono text-[#7A7A8C]">
+          <span className="inline-flex items-center gap-1 text-xs font-mono text-[var(--text-tertiary)]">
             <Eye className="w-3.5 h-3.5" />
             {item.views_count} views
           </span>
         </div>
 
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-white leading-tight">
+        <h1 className="font-pixel text-3xl sm:text-4xl font-bold text-[var(--text-primary)] leading-tight">
           {item.title}
         </h1>
-        <p className="text-base text-[#B4B4C2] leading-relaxed">{item.description}</p>
+        <p className="text-base text-[var(--text-secondary)] leading-relaxed">
+          {item.description}
+        </p>
 
         {item.tags.length > 0 && (
           <div className="flex flex-wrap items-center gap-2 pt-1">
-            <Tag className="w-3.5 h-3.5 text-[#7A7A8C]" />
+            <Tag className="w-3.5 h-3.5 text-[var(--text-tertiary)]" />
             {item.tags.map((tag) => (
               <span
                 key={tag}
-                className="text-xs font-mono px-2.5 py-0.5 rounded bg-white/5 text-[#D1D1DC]"
+                className="text-xs font-mono px-2.5 py-0.5 border border-[var(--border-subtle)] text-[var(--text-secondary)]"
               >
                 #{tag}
               </span>
@@ -70,20 +77,20 @@ export const LibraryDetailPage: React.FC = () => {
         )}
       </header>
 
-      <div className="space-y-4 text-[#E2E2EC] leading-relaxed">
+      <div className="space-y-4 leading-relaxed text-[var(--text-primary)]">
         {lines.map((raw, idx) => {
           const line = raw.trim();
           if (!line) return <div key={idx} className="h-2" />;
           if (line.startsWith('## ')) {
             return (
-              <h2 key={idx} className="text-xl sm:text-2xl font-bold text-white pt-4">
+              <h2 key={idx} className="font-pixel text-2xl font-bold text-[var(--text-primary)] pt-4">
                 {line.replace('## ', '')}
               </h2>
             );
           }
           if (line.startsWith('### ')) {
             return (
-              <h3 key={idx} className="text-lg font-bold text-[#FF4D55] pt-2">
+              <h3 key={idx} className="text-lg font-bold text-[#EF1A24] pt-2">
                 {line.replace('### ', '')}
               </h3>
             );
@@ -92,7 +99,8 @@ export const LibraryDetailPage: React.FC = () => {
             return (
               <blockquote
                 key={idx}
-                className="p-4 rounded-xl bg-[#0E0E12] border-l-4 border-[#EF1A24] text-sm font-mono text-[#F8F8FA]"
+                className="p-4 border-2 border-[var(--border-ink)] border-l-4 border-l-[#EF1A24] text-sm font-mono text-[var(--text-primary)]"
+                style={{ backgroundColor: 'var(--surface-muted)' }}
               >
                 {line.replace('> ', '')}
               </blockquote>
@@ -100,13 +108,13 @@ export const LibraryDetailPage: React.FC = () => {
           }
           if (line.startsWith('- ')) {
             return (
-              <li key={idx} className="ml-5 list-disc text-sm sm:text-base text-[#D1D1DC]">
+              <li key={idx} className="ml-5 list-disc text-sm sm:text-base text-[var(--text-secondary)]">
                 {line.replace('- ', '')}
               </li>
             );
           }
           return (
-            <p key={idx} className="text-sm sm:text-base text-[#D1D1DC]">
+            <p key={idx} className="text-sm sm:text-base text-[var(--text-secondary)]">
               {line}
             </p>
           );
@@ -114,12 +122,12 @@ export const LibraryDetailPage: React.FC = () => {
       </div>
 
       {item.resource_url && (
-        <div className="pt-6 border-t border-white/10">
+        <div className="pt-6 border-t-2" style={{ borderColor: 'var(--border-subtle)' }}>
           <a
             href={item.resource_url}
             target="_blank"
             rel="noopener noreferrer"
-            className="ajmal-btn-primary px-6 py-3 rounded-xl text-sm font-bold inline-flex items-center gap-2"
+            className="pixel-btn-primary px-6 py-3 text-sm font-bold inline-flex items-center gap-2"
           >
             <span>Open External Resource</span>
             <ExternalLink className="w-4 h-4" />
