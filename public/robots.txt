@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /ajmal-ctrl-vault
+
+Sitemap: /sitemap.xml
